@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { SERVICE_PAGES } from '@/data/service-pages'
 import { getBooks, getPosts, SERVICES } from '@/lib/data'
 
 export const revalidate = 3600
@@ -16,6 +17,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/layanan-jurnal`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/layanan-hki`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/layanan-paket-penerbitan`, changeFrequency: 'weekly', priority: 0.9 },
+    ...SERVICE_PAGES.map((s) => ({
+      url: `${baseUrl}/jasa/${s.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.85,
+    })),
     ...SERVICES.map((s) => ({
       url: `${baseUrl}/layanan/${s.slug}`,
       changeFrequency: 'monthly' as const,
