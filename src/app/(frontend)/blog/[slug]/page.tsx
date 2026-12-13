@@ -86,13 +86,78 @@ export default async function BlogDetailPage({ params }: Props) {
       </h1>
 
       <div className="mt-8 space-y-5 text-base leading-relaxed text-slate-700">
-        {(post.bodyParagraphs && post.bodyParagraphs.length > 0
-          ? post.bodyParagraphs
-          : [post.excerpt]
-        ).map((para, idx) => (
-          <p key={idx}>{para}</p>
-        ))}
+        {post.blocks && post.blocks.length > 0
+          ? post.blocks.map((block, idx) => {
+              if (block.type === 'h2') {
+                return (
+                  <h2
+                    key={idx}
+                    className="pt-4 font-serif text-2xl font-bold leading-snug text-slate-900"
+                  >
+                    {block.text}
+                  </h2>
+                )
+              }
+              if (block.type === 'h3') {
+                return (
+                  <h3 key={idx} className="pt-2 text-lg font-bold text-slate-900">
+                    {block.text}
+                  </h3>
+                )
+              }
+              if (block.type === 'ul' && block.items) {
+                return (
+                  <ul key={idx} className="list-disc space-y-2 pl-5 text-slate-700">
+                    {block.items.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                )
+              }
+              if (block.link && block.text) {
+                return (
+                  <p
+                    key={idx}
+                    className="rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3 text-sm text-slate-800"
+                  >
+                    Baca juga:{' '}
+                    <Link
+                      href={block.link.href}
+                      className="font-semibold text-[#0f2942] underline decoration-amber-500 underline-offset-2 hover:text-amber-800"
+                    >
+                      {block.link.label}
+                    </Link>
+                  </p>
+                )
+              }
+              return <p key={idx}>{block.text}</p>
+            })
+          : (post.bodyParagraphs && post.bodyParagraphs.length > 0
+              ? post.bodyParagraphs
+              : [post.excerpt]
+            ).map((para, idx) => <p key={idx}>{para}</p>)}
       </div>
+
+      <aside className="mt-12 rounded-2xl bg-[#0f2942] p-6 text-white sm:p-8">
+        <h2 className="font-serif text-2xl font-bold">Siap Menerbitkan Buku Anda?</h2>
+        <p className="mt-2 text-sm text-slate-200">
+          Konsultasikan naskah buku ajar, monograf, atau referensi ilmiah Anda bersama tim editorial Liventur Indo.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            href="/kontak"
+            className="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-[#0b1f33] hover:bg-amber-300"
+          >
+            Hubungi Tim Editorial
+          </Link>
+          <Link
+            href="/katalog"
+            className="rounded-lg border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15"
+          >
+            Lihat Katalog Buku
+          </Link>
+        </div>
+      </aside>
     </article>
   )
 }

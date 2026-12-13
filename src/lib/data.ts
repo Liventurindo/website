@@ -22,6 +22,13 @@ export interface BookItem {
   featured?: boolean
 }
 
+export interface PostBlock {
+  type: 'h2' | 'h3' | 'p' | 'ul'
+  text?: string
+  items?: string[]
+  link?: { label: string; href: string }
+}
+
 export interface PostItem {
   id: string
   title: string
@@ -30,6 +37,7 @@ export interface PostItem {
   excerpt: string
   publishedAt: string
   bodyParagraphs?: string[]
+  blocks?: PostBlock[]
 }
 
 export const SITE_INFO = {
@@ -203,12 +211,52 @@ export async function getBookBySlug(slug: string): Promise<BookItem | null> {
   }
 }
 
-function extractLexicalParagraphs(content: unknown): string[] {
-  const root = (content as { root?: { children?: Array<{ children?: Array<{ text?: string }> }> } })?.root
+interface LexicalNode {
+  type?: string
+  tag?: string
+  text?: string
+  fields?: { url?: string }
+  children?: LexicalNode[]
+}
+
+function extractText(nodes?: LexicalNode[]): string {
+  if (!Array.isArray(nodes)) return ''
+  return nodes
+    .map((n) => (typeof n.text === 'string' ? n.text : extractText(n.children)))
+    .join('')
+}
+
+function extractLexicalBlocks(content: unknown): PostBlock[] {
+  const root = (content as { root?: { children?: LexicalNode[] } })?.root
   if (!Array.isArray(root?.children)) return []
-  return root.children
-    .map((node) => (node.children || []).map((c) => c.text ?? '').join('').trim())
-    .filter(Boolean)
+
+  const blocks: PostBlock[] = []
+  for (const node of root.children) {
+    if (node.type === 'heading' && (node.tag === 'h2' || node.tag === 'h3')) {
+      const text = extractText(node.children).trim()
+      if (text) blocks.push({ type: node.tag, text })
+    } else if (node.type === 'list' && Array.isArray(node.children)) {
+      const items = node.children.map((li) => extractText(li.children).trim()).filter(Boolean)
+      if (items.length > 0) blocks.push({ type: 'ul', items })
+    } else if (node.type === 'paragraph') {
+      const linkNode = node.children?.find((c) => c.type === 'link' && c.fields?.url)
+      const text = extractText(node.children).trim()
+      if (!text) continue
+      if (linkNode?.fields?.url) {
+        blocks.push({
+          type: 'p',
+          text,
+          link: {
+            label: extractText(linkNode.children).trim() || linkNode.fields.url,
+            href: linkNode.fields.url,
+          },
+        })
+      } else {
+        blocks.push({ type: 'p', text })
+      }
+    }
+  }
+  return blocks
 }
 
 export async function getPosts(): Promise<PostItem[]> {
@@ -217,19 +265,25 @@ export async function getPosts(): Promise<PostItem[]> {
       const payload = await getPayload({ config })
       const res = await payload.find({
         collection: 'posts',
-        limit: 20,
+        limit: 100,
         sort: '-publishedAt',
       })
       if (res.docs.length > 0) {
-        return res.docs.map((doc) => ({
-          id: String(doc.id),
-          title: String(doc.title ?? ''),
-          slug: String(doc.slug ?? ''),
-          category: String(doc.category ?? 'Penerbitan'),
-          excerpt: String(doc.excerpt ?? ''),
-          publishedAt: doc.publishedAt ? String(doc.publishedAt).slice(0, 10) : '',
-          bodyParagraphs: extractLexicalParagraphs(doc.content),
-        }))
+        return res.docs.map((doc) => {
+          const blocks = extractLexicalBlocks(doc.content)
+          return {
+            id: String(doc.id),
+            title: String(doc.title ?? ''),
+            slug: String(doc.slug ?? ''),
+            category: String(doc.category ?? 'Penerbitan'),
+            excerpt: String(doc.excerpt ?? ''),
+            publishedAt: doc.publishedAt ? String(doc.publishedAt).slice(0, 10) : '',
+            blocks,
+            bodyParagraphs: blocks
+              .filter((b) => b.type === 'p' && b.text)
+              .map((b) => b.text as string),
+          }
+        })
       }
     } catch {
       // Fallback below
