@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCircle2, MessageCircle } from 'lucide-react'
+import { PUBLISHING_SERVICES } from '@/data/publishing-services'
 import { SITE_INFO } from '@/lib/data'
 
 export const metadata: Metadata = {
@@ -276,6 +277,44 @@ export default function LayananPaketPenerbitanPage() {
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      {/* Daftar Lengkap 11 Jasa Penerbitan & Percetakan */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mb-8 max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+            Layanan Satuan &amp; Terintegrasi
+          </span>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-slate-900">
+            Daftar Jasa Penerbitan &amp; Percetakan
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            Butuh satu layanan spesifik saja seperti editing, layout, konversi KTI, atau cetak buku? Pilih layanan yang Anda perlukan di bawah ini.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {PUBLISHING_SERVICES.map((item) => (
+            <Link
+              key={item.slug}
+              href={item.href}
+              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0f2942]/35 hover:shadow-md sm:p-6"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-[#0f2942]">
+                <BookOpen className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-3 text-sm font-bold text-slate-900 group-hover:text-[#0f2942] sm:text-lg">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                {item.desc}
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0f2942] sm:text-sm">
+                {item.cta}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
