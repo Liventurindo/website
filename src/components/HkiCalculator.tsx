@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import { Calculator, MessageCircle } from 'lucide-react'
-import { SITE_INFO } from '@/lib/data'
+
+const WHATSAPP_URL = 'https://wa.me/6281221759136'
 
 type HkiTypeId =
   | 'hak-cipta-buku'
@@ -302,7 +303,7 @@ export function HkiCalculator() {
           </div>
 
           <a
-            href={`${SITE_INFO.whatsappUrl}?text=${waText}`}
+            href={`${WHATSAPP_URL}?text=${waText}`}
             target="_blank"
             rel="noreferrer"
             className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-amber-400 px-5 py-3 text-sm font-bold text-[#0b1f33] transition hover:bg-amber-300"
