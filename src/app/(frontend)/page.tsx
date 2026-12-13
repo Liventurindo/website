@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -116,8 +117,19 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0b1f33] via-[#0f2942] to-[#173b5c] text-white">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:24px_24px]" />
+      <section className="relative overflow-hidden bg-[#0b1f33] text-white">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <Image
+            src="/images/hero-library.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="animate-hero-ken-burns object-cover object-center opacity-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1f33]/95 via-[#0f2942]/75 to-[#0b1f33]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f33]/70 via-transparent to-[#0b1f33]/30" />
+        </div>
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
           <div className="max-w-3xl">
             <span className="inline-flex items-center rounded-full border border-amber-300/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
