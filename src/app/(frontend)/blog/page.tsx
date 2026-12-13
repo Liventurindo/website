@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Calendar, ArrowRight } from 'lucide-react'
+import { BlogBrowser } from '@/components/BlogBrowser'
 import { getPosts } from '@/lib/data'
 
 export const revalidate = 60
@@ -30,35 +29,7 @@ export default async function BlogPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {posts.map((post) => (
-          <Link
-            key={post.slug}
-            href={`/blog/${post.slug}`}
-            className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <div className="flex items-center justify-between text-xs text-slate-500">
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-900">
-                {post.category}
-              </span>
-              <time dateTime={post.publishedAt} className="inline-flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                {post.publishedAt}
-              </time>
-            </div>
-
-            <h2 className="mt-4 font-serif text-xl font-bold leading-snug text-slate-900 group-hover:text-[#0f2942]">
-              {post.title}
-            </h2>
-            <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
-              {post.excerpt}
-            </p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f2942]">
-              Baca Selengkapnya <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-        ))}
-      </div>
+      <BlogBrowser posts={posts} perPage={9} />
     </div>
   )
 }
