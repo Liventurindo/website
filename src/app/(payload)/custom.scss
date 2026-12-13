@@ -356,10 +356,15 @@ body {
     display: none !important;
   }
 
+  .template-default__wrap {
+    padding-top: 28px !important;
+    padding-bottom: 32px !important;
+  }
+
   .collection-list__header,
   .doc-header,
   .account__header {
-    padding-top: 24px !important;
+    padding-top: 8px !important;
   }
 }
 
