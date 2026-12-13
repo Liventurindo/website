@@ -13,6 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/tentang-kami`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/kontak`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/layanan-jurnal`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/layanan-hki`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/layanan-paket-penerbitan`, changeFrequency: 'weekly', priority: 0.9 },
     ...SERVICES.map((s) => ({
       url: `${baseUrl}/layanan/${s.slug}`,
       changeFrequency: 'monthly' as const,

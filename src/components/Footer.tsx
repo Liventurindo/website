@@ -37,6 +37,9 @@ export function Footer() {
         <nav aria-label="Layanan footer">
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Layanan</h3>
           <ul className="space-y-2.5 text-sm">
+            <li><Link href="/layanan-jurnal" className="hover:text-amber-300 transition">Layanan Jurnal</Link></li>
+            <li><Link href="/layanan-hki" className="hover:text-amber-300 transition">Layanan HKI</Link></li>
+            <li><Link href="/layanan-paket-penerbitan" className="hover:text-amber-300 transition">Paket Penerbitan</Link></li>
             {SERVICES.map((svc) => (
               <li key={svc.slug}>
                 <Link href={`/layanan/${svc.slug}`} className="hover:text-amber-300 transition">
