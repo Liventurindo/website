@@ -117,29 +117,43 @@ export default function LayananJurnalPage() {
             Layanan Jurnal Ilmiah
           </span>
           <h1 className="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-5xl">
-            Pendampingan Publikasi Jurnal ISSN, SINTA &amp; Scopus
+            Terbitkan Artikel di Jurnal ISSN, SINTA, atau Scopus Tanpa Bingung Proses Submit
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            Bantu naskah penelitian dosen, mahasiswa, dan peneliti melewati tahap penyuntingan, penyesuaian template, submit OJS, hingga revisi reviewer secara terarah dan transparan.
+            Bawa draf penelitian Anda untuk kebutuhan BKD, kenaikan pangkat dosen, atau syarat kelulusan. Tim kami membantu memetakan jurnal yang sesuai scope, merapikan template OJS, dan mendampingi revisi reviewer hingga LoA terbit.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
-              href={`${SITE_INFO.whatsappUrl}?text=${encodeURIComponent('Halo Liventur Indo, saya ingin konsultasi layanan publikasi jurnal ilmiah.')}`}
+              href={`${SITE_INFO.whatsappUrl}?text=${encodeURIComponent('Halo Liventur Indo, saya ingin cek kesesuaian draf artikel saya dengan target jurnal.')}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-[#0b1f33] hover:bg-amber-300"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Konsultasi Naskah Gratis
+              Cek Kesesuaian Naskah Gratis
             </a>
             <a
               href="#jalur-publikasi"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15"
             >
-              Lihat Jalur Publikasi
+              Bandingkan 3 Jalur Publikasi
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
+          <ul className="mt-8 grid gap-3 border-t border-white/15 pt-6 text-xs text-slate-200 sm:grid-cols-3 sm:text-sm">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              DP 50% di awal, pelunasan setelah LoA terbit
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              Rekomendasi jurnal aktif &amp; sesuai bidang
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              Penawaran tertulis sebelum pembayaran
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -219,49 +233,57 @@ export default function LayananJurnalPage() {
         </div>
       </section>
 
-      {/* Dukungan Teknis */}
+      {/* Alur & Pembayaran (dipindah ke atas agar pemecah keraguan DP 50% terlihat lebih awal) */}
       <section className="border-y border-slate-200 bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
-                Layanan Pendukung
-              </span>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-slate-900">
-                Bantuan Teknis Naskah &amp; Pengelolaan OJS
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Selain pendampingan submit, tim Liventur Indo juga menyediakan dukungan teknis per kebutuhan agar naskah siap masuk meja editor.
-              </p>
-            </div>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-              {ADDON_SERVICES.map((svc) => (
-                <li
-                  key={svc}
-                  className="flex items-start gap-3 rounded-xl border border-slate-200 bg-[#faf9f6] p-4 text-sm text-slate-700"
-                >
-                  <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0f2942]" aria-hidden="true" />
-                  <span>{svc}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+              Jelas Sejak Awal
+            </span>
+            <h2 className="mt-1 font-serif text-3xl font-bold text-slate-900">
+              Alur Kerja &amp; Skema Pembayaran DP 50%
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              Anda tidak membayar penuh di muka. Sisa biaya baru dilunasi setelah Letter of Acceptance (LoA) resmi terbit dari pengelola jurnal.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {FLOW.map((item) => (
+              <div key={item.step} className="rounded-2xl border border-slate-200 bg-[#faf9f6] p-6">
+                <span className="font-serif text-3xl font-bold text-amber-600">{item.step}</span>
+                <h3 className="mt-3 text-lg font-bold text-slate-900">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Alur & Pembayaran */}
+      {/* Dukungan Teknis */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-        <h2 className="font-serif text-3xl font-bold text-slate-900">
-          Alur Kerja &amp; Skema Pembayaran
-        </h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FLOW.map((item) => (
-            <div key={item.step} className="rounded-2xl border border-slate-200 bg-white p-6">
-              <span className="font-serif text-3xl font-bold text-amber-600">{item.step}</span>
-              <h3 className="mt-3 text-lg font-bold text-slate-900">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-            </div>
-          ))}
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+              Layanan Pendukung
+            </span>
+            <h2 className="mt-1 font-serif text-3xl font-bold text-slate-900">
+              Naskah Belum Siap Submit? Kami Rapikan Tahap demi Tahap
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Pilih bantuan teknis yang benar-benar Anda butuhkan saja agar anggaran penelitian tetap efisien.
+            </p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+            {ADDON_SERVICES.map((svc) => (
+              <li
+                key={svc}
+                className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-sm"
+              >
+                <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0f2942]" aria-hidden="true" />
+                <span>{svc}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

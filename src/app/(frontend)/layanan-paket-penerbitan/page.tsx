@@ -129,17 +129,17 @@ export default function LayananPaketPenerbitanPage() {
             Paket Penerbitan Buku
           </span>
           <h1 className="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-5xl">
-            Layanan Paket Penerbitan Buku Transparan &amp; Lengkap
+            Ubah Naskah Jadi Buku Ber-ISBN &amp; Siap Dilaporkan untuk BKD dalam 3–6 Minggu
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            Pilih paket penerbitan sesuai kebutuhan Anda — mulai dari buku digital (e-book), buku ajar &amp; monograf ber-ISBN, hingga Paket Cendekia lengkap dengan pengurusan HKI dan cetak fisik.
+            Tidak perlu mengurus editor, desainer sampul, layout, ISBN, dan HKI secara terpisah. Pilih satu paket sesuai kebutuhan Anda, dengan rincian biaya dan fasilitas tertulis sebelum pengerjaan dimulai.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href="#pilihan-paket"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-[#0b1f33] hover:bg-amber-300"
             >
-              Pilih Paket Penerbitan
+              Pilih Paket Sesuai Naskah
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
@@ -149,11 +149,36 @@ export default function LayananPaketPenerbitanPage() {
               Lihat Contoh Buku Terbit
             </Link>
           </div>
+          <ul className="mt-8 grid gap-3 border-t border-white/15 pt-6 text-xs text-slate-200 sm:grid-cols-3 sm:text-sm">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              Hak cipta 100% tetap milik penulis
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              Cetak bukti &amp; kewajiban KCKR diurus
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              Cocok untuk buku ajar, monograf &amp; referensi
+            </li>
+          </ul>
         </div>
       </section>
 
       {/* 4 Kartu Paket */}
       <section id="pilihan-paket" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mb-10 max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+            Pilih Sesuai Tujuan
+          </span>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-slate-900">
+            4 Paket Penerbitan Tanpa Biaya Tersembunyi
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            Bandingkan cakupan editorial, ISBN, HKI, dan jumlah eksemplar cetak bukti di tiap paket. Untuk dosen dan peneliti yang butuh perlindungan hukum sekaligus buku cetak, <strong>Paket Cendekia</strong> adalah opsi paling lengkap.
+          </p>
+        </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {PACKAGES.map((pkg) => (
             <div

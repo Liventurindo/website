@@ -93,31 +93,56 @@ export default function LayananHkiPage() {
             Perlindungan Kekayaan Intelektual
           </span>
           <h1 className="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-5xl">
-            Layanan Pengurusan HKI Resmi &amp; Transparan
+            Amankan Hak Cipta, Merek, dan Paten Sebelum Karya Anda Dipakai Pihak Lain
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            Lindungi buku, karya tulis ilmiah, perangkat lunak, merek dagang, desain industri, dan invensi Anda melalui alur pendaftaran DJKI yang jelas beserta kalkulator estimasi biaya instan.
+            Catatkan buku, modul ajar, aplikasi, merek usaha, hingga invensi Anda ke sistem resmi DJKI. Hitung perkiraan PNBP negara dan biaya jasa pendampingan langsung di kalkulator di bawah ini — tanpa perlu menebak biaya.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href="#kalkulator-hki"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-[#0b1f33] hover:bg-amber-300"
             >
-              Hitung Estimasi Biaya HKI
+              Hitung Biaya HKI Saya
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
               href="/layanan-paket-penerbitan"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15"
             >
-              Lihat Paket Buku + HKI
+              Hemat lewat Paket Buku + HKI
             </Link>
           </div>
+          <ul className="mt-8 grid gap-3 border-t border-white/15 pt-6 text-xs text-slate-200 sm:grid-cols-3 sm:text-sm">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              Tarif PNBP DJKI dipisah jelas dari jasa
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              Asas first-to-file: opsi cek awal merek
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+              e-Sertifikat resmi DJKI Kemenkumham RI
+            </li>
+          </ul>
         </div>
       </section>
 
       {/* Kalkulator Estimasi */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mb-6 max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+            Simulasi Instan
+          </span>
+          <h2 className="mt-1 font-serif text-2xl font-bold text-slate-900 sm:text-3xl">
+            Tahu Kisaran Biaya HKI dalam 30 Detik
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            Pilih jenis karya dan kategori pemohon (UMK/Kampus/Dosen atau Umum/Perusahaan). Hasil simulasi bisa langsung Anda kirim ke WhatsApp tim kami untuk konfirmasi berkas.
+          </p>
+        </div>
         <HkiCalculator />
       </section>
 
