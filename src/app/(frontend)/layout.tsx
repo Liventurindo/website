@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
+import { FloatingWhatsApp } from '@/components/FloatingWhatsApp'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.liventurindo.net'),
@@ -60,6 +61,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
           {children}
         </main>
         <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   )
