@@ -5,8 +5,8 @@ import { SERVICES, SITE_INFO } from '@/lib/data'
 export function Footer() {
   return (
     <footer className="bg-[#0b1f33] text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
-        <div className="space-y-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 sm:py-14 md:grid-cols-4 md:gap-10">
+        <div className="col-span-2 space-y-4 md:col-span-1">
           <div className="flex items-center gap-2.5 text-white">
             <img
               src="/images/logo.png"
@@ -44,7 +44,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Kontak</h3>
           <ul className="space-y-3 text-sm text-slate-400">
             <li className="flex items-start gap-2.5">

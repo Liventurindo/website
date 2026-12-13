@@ -37,15 +37,15 @@ export function CatalogBrowser({ books }: { books: BookItem[] }) {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-4">
-        <div className="relative md:col-span-2">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:gap-4 sm:p-4 md:grid-cols-4">
+        <div className="relative col-span-2">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari judul buku, penulis, atau bidang ilmu..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-[#0f2942] focus:bg-white"
+            className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-[#0f2942] focus:bg-white"
           />
         </div>
 
@@ -53,7 +53,7 @@ export function CatalogBrowser({ books }: { books: BookItem[] }) {
           value={selectedGenre}
           onChange={(e) => setSelectedGenre(e.target.value)}
           aria-label="Filter Genre"
-          className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-[#0f2942] focus:bg-white"
+          className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-800 outline-none focus:border-[#0f2942] focus:bg-white sm:px-3.5 sm:text-sm"
         >
           {genres.map((g) => (
             <option key={g} value={g}>
@@ -66,7 +66,7 @@ export function CatalogBrowser({ books }: { books: BookItem[] }) {
           value={selectedYear}
           onChange={(e) => setSelectedYear(e.target.value)}
           aria-label="Filter Tahun"
-          className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-[#0f2942] focus:bg-white"
+          className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-800 outline-none focus:border-[#0f2942] focus:bg-white sm:px-3.5 sm:text-sm"
         >
           {years.map((y) => (
             <option key={y} value={y}>
@@ -82,7 +82,7 @@ export function CatalogBrowser({ books }: { books: BookItem[] }) {
       </p>
 
       {filtered.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {filtered.map((book) => (
             <BookCard key={book.slug} book={book} />
           ))}

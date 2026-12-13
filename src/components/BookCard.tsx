@@ -29,27 +29,28 @@ export function BookCard({ book }: { book: BookItem }) {
             {book.title}
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-[#0f2942]/90 px-2.5 py-1 text-[11px] font-medium text-amber-200 backdrop-blur-sm">
+        <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-[#0f2942]/90 px-2 py-0.5 text-[10px] font-medium text-amber-200 backdrop-blur-sm sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
           {book.genre}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <div className="mb-1.5 flex items-center justify-between text-xs text-slate-500">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <div className="mb-1 flex items-center justify-between text-[11px] text-slate-500 sm:mb-1.5 sm:text-xs">
           <span>{book.publishedYear}</span>
           <span>{book.dimensions || 'B5'}</span>
         </div>
-        <h3 className="line-clamp-2 text-base font-bold leading-snug text-slate-900 group-hover:text-[#0f2942]">
+        <h3 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 group-hover:text-[#0f2942] sm:text-base">
           {book.title}
         </h3>
-        <p className="mt-1.5 line-clamp-1 text-xs text-slate-600">{book.author}</p>
+        <p className="mt-1 line-clamp-1 text-[11px] text-slate-600 sm:mt-1.5 sm:text-xs">{book.author}</p>
 
-        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-3 mt-4">
-          <span className="text-sm font-semibold text-[#0f2942]">
+        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-2.5 mt-3 sm:pt-3 sm:mt-4">
+          <span className="text-xs font-semibold text-[#0f2942] sm:text-sm">
             {formatRupiah(book.price)}
           </span>
-          <span className="text-xs font-semibold text-amber-700 group-hover:translate-x-0.5 transition-transform">
-            Lihat Detail &rarr;
+          <span className="text-[11px] font-semibold text-amber-700 group-hover:translate-x-0.5 transition-transform sm:text-xs">
+            <span className="sm:hidden">Detail &rarr;</span>
+            <span className="hidden sm:inline">Lihat Detail &rarr;</span>
           </span>
         </div>
       </div>

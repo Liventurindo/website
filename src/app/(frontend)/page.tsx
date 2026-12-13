@@ -96,7 +96,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {latestBooks.map((book) => (
             <BookCard key={book.slug} book={book} />
           ))}
@@ -155,19 +155,19 @@ export default async function HomePage() {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-4">
           {WHY_CHOOSE_US.map((item) => {
             const Icon = item.icon
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-100 text-[#0f2942]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-[#0f2942] sm:h-11 sm:w-11">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-slate-900">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                <h3 className="mt-3 text-sm font-bold text-slate-900 sm:mt-4 sm:text-lg">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:mt-2 sm:text-sm">{item.desc}</p>
               </div>
             )
           })}
