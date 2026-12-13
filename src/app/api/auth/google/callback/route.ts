@@ -5,6 +5,11 @@ import { generatePayloadCookie, getPayload, jwtSign } from 'payload'
 import config from '@payload-config'
 
 function getBaseUrl(req: Request): string {
+  const host = req.headers.get('x-forwarded-host') || req.headers.get('host')
+  const proto = req.headers.get('x-forwarded-proto') || (host?.includes('localhost') ? 'http' : 'https')
+  if (host) {
+    return `${proto}://${host}`
+  }
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
   }
