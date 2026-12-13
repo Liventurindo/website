@@ -53,56 +53,67 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+          <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold text-slate-700">
             Nama Lengkap *
           </label>
           <input
+            id="contact-name"
+            name="name"
             type="text"
             required
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Dr. Ahmad Fauzi"
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
+            className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+          <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold text-slate-700">
             Email *
           </label>
           <input
+            id="contact-email"
+            name="email"
             type="email"
             required
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="nama@universitas.ac.id"
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
+            className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+          <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold text-slate-700">
             Nomor WhatsApp
           </label>
           <input
-            type="text"
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="0812xxxxxxxx"
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
+            className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+          <label htmlFor="contact-service" className="mb-1.5 block text-xs font-semibold text-slate-700">
             Layanan
           </label>
           <select
+            id="contact-service"
+            name="service"
             value={service}
             onChange={(e) => setService(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
+            className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#0f2942] focus:bg-white"
           >
             <option value="Penerbitan Buku">Penerbitan Buku</option>
             <option value="Media Elektronik">Media Elektronik</option>
@@ -114,10 +125,12 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+        <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold text-slate-700">
           Pesan / Ringkasan Naskah *
         </label>
         <textarea
+          id="contact-message"
+          name="message"
           required
           rows={4}
           value={message}
@@ -129,6 +142,8 @@ export function ContactForm() {
 
       {feedback && (
         <div
+          role="status"
+          aria-live="polite"
           className={`rounded-lg px-4 py-3 text-sm ${
             status === 'success'
               ? 'bg-emerald-50 text-emerald-800'

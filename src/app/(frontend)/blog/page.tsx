@@ -3,11 +3,14 @@ import Link from 'next/link'
 import { Calendar, ArrowRight } from 'lucide-react'
 import { getPosts } from '@/lib/data'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Blog & Artikel — Liventur Indo',
   description: 'Artikel seputar dunia penerbitan buku akademik, penulisan ilmiah, dan pengelolaan jurnal.',
+  alternates: {
+    canonical: '/blog',
+  },
 }
 
 export default async function BlogPage() {
@@ -38,10 +41,10 @@ export default async function BlogPage() {
               <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-900">
                 {post.category}
               </span>
-              <span className="inline-flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" />
+              <time dateTime={post.publishedAt} className="inline-flex items-center gap-1">
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 {post.publishedAt}
-              </span>
+              </time>
             </div>
 
             <h2 className="mt-4 font-serif text-xl font-bold leading-snug text-slate-900 group-hover:text-[#0f2942]">

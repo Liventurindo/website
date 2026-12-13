@@ -12,7 +12,26 @@ import {
 import { BookCard } from '@/components/BookCard'
 import { getBooks, SERVICES, SITE_INFO } from '@/lib/data'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
+
+const FAQ_ITEMS = [
+  {
+    q: 'Layanan apa saja yang tersedia di Penerbit Liventur Indo?',
+    a: 'Liventur Indo melayani penerbitan buku akademik ber-ISBN (buku ajar, monograf, referensi, dan prosiding), konversi media elektronik (e-book EPUB/PDF), serta pendampingan pengelolaan jurnal ilmiah berbasis OJS.',
+  },
+  {
+    q: 'Apakah buku yang diterbitkan di Liventur Indo mendapatkan ISBN resmi?',
+    a: 'Ya, setiap naskah buku yang lolos proses penyuntingan diuruskan ISBN resmi dari Perpustakaan Nasional Republik Indonesia beserta tata letak dan desain sampul standar akademik.',
+  },
+  {
+    q: 'Bagaimana cara memesan buku atau melihat pratinjau isi buku?',
+    a: 'Anda dapat membuka halaman Katalog, memilih judul buku yang diinginkan, membaca sinopsis dan pratinjau PDF (bila tersedia), lalu menghubungi tim Liventur Indo melalui tombol WhatsApp atau halaman Kontak.',
+  },
+  {
+    q: 'Di mana lokasi kantor dan jam operasional Liventur Indo?',
+    a: 'Kantor Liventur Indo beralamat di Jl. Cagak Cigentur - Paseh, Kabupaten Bandung, Jawa Barat, buka Senin–Jumat (08:00–17:00) dan Sabtu (09:00–15:00).',
+  },
+]
 
 const WHY_CHOOSE_US = [
   {
@@ -43,8 +62,59 @@ export default async function HomePage() {
   const allBooks = await getBooks()
   const latestBooks = allBooks.slice(0, 4)
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['Organization', 'LocalBusiness'],
+        name: SITE_INFO.name,
+        url: 'https://www.liventurindo.net',
+        logo: 'https://www.liventurindo.net/images/logo.png',
+        description: SITE_INFO.heroSubtitle,
+        email: SITE_INFO.email,
+        telephone: '+6281221759136',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Jl. Cagak Cigentur - Paseh',
+          addressLocality: 'Kabupaten Bandung',
+          addressRegion: 'Jawa Barat',
+          addressCountry: 'ID',
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '08:00',
+            closes: '17:00',
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: 'Saturday',
+            opens: '09:00',
+            closes: '15:00',
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0b1f33] via-[#0f2942] to-[#173b5c] text-white">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -171,6 +241,33 @@ export default async function HomePage() {
               </div>
             )
           })}
+        </div>
+      </section>
+
+      {/* FAQ / AEO Section */}
+      <section aria-labelledby="faq-heading" className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
+        <div className="mb-8 text-center">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+            Informasi Singkat
+          </span>
+          <h2 id="faq-heading" className="mt-1 font-serif text-3xl font-bold text-slate-900">
+            Pertanyaan Umum Penerbitan
+          </h2>
+        </div>
+
+        <div className="space-y-3">
+          {FAQ_ITEMS.map((item) => (
+            <details
+              key={item.q}
+              className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-900 sm:text-base">
+                <span>{item.q}</span>
+                <span className="text-amber-700 transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 

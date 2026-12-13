@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, BookOpen, ExternalLink, FileText, MessageCircle } from 'lucide-react'
 import { formatRupiah } from '@/components/BookCard'
 import { getBookBySlug, SITE_INFO } from '@/lib/data'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -15,9 +16,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const book = await getBookBySlug(slug)
   if (!book) return { title: 'Buku Tidak Ditemukan — Liventur Indo' }
+  const description = book.synopsis?.slice(0, 155) || `Buku ${book.title} oleh ${book.author}`
   return {
     title: `${book.title} — Liventur Indo`,
-    description: book.synopsis?.slice(0, 155) || `Buku ${book.title} oleh ${book.author}`,
+    description,
+    alternates: {
+      canonical: `/katalog/${book.slug}`,
+    },
+    openGraph: {
+      type: 'book',
+      title: `${book.title} — Liventur Indo`,
+      description,
+      url: `https://www.liventurindo.net/katalog/${book.slug}`,
+      images: book.coverUrl ? [{ url: book.coverUrl, alt: book.title }] : undefined,
+    },
   }
 }
 
@@ -33,13 +45,49 @@ export default async function BookDetailPage({ params }: Props) {
     `Halo Liventur Indo, saya tertarik dengan buku "${book.title}" (Penulis: ${book.author}). Mohon informasi pemesanannya.`,
   )
 
+  const bookJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Book',
+    name: book.title,
+    author: {
+      '@type': 'Person',
+      name: book.author,
+    },
+    isbn: book.isbn || undefined,
+    numberOfPages: book.pageCount || undefined,
+    datePublished: String(book.publishedYear),
+    genre: book.genre,
+    description: book.synopsis,
+    image: book.coverUrl || undefined,
+    url: `https://www.liventurindo.net/katalog/${book.slug}`,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_INFO.name,
+      url: 'https://www.liventurindo.net',
+    },
+    ...(book.price > 0
+      ? {
+          offers: {
+            '@type': 'Offer',
+            price: book.price,
+            priceCurrency: 'IDR',
+            availability: 'https://schema.org/InStock',
+          },
+        }
+      : {}),
+  }
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <article className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLd) }}
+      />
       <Link
         href="/katalog"
-        className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0f2942]"
+        className="mb-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0f2942]"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Kembali ke Katalog
       </Link>
 
@@ -48,9 +96,13 @@ export default async function BookDetailPage({ params }: Props) {
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="aspect-[3/4] w-full bg-slate-100">
               {book.coverUrl ? (
-                <img
+                <Image
                   src={book.coverUrl}
-                  alt={book.title}
+                  alt={`Sampul buku ${book.title} oleh ${book.author}`}
+                  width={480}
+                  height={640}
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  priority
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -154,6 +206,6 @@ export default async function BookDetailPage({ params }: Props) {
           </div>
         </div>
       </div>
-    </div>
+    </article>
   )
 }

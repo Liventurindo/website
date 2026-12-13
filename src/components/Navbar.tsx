@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
@@ -21,10 +22,13 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5 text-slate-900">
-          <img
+          <Image
             src="/images/logo.png"
             alt="Logo Liventur Indo"
+            width={36}
+            height={36}
             className="h-9 w-9 rounded-lg object-contain"
+            priority
           />
           <div className="leading-tight">
             <span className="block text-base font-bold tracking-tight">Liventur Indo</span>
@@ -32,7 +36,7 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((item) => {
             const active =
               item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
@@ -40,6 +44,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? 'page' : undefined}
                 className={`text-sm font-medium transition-colors ${
                   active ? 'text-[#0f2942] font-semibold' : 'text-slate-600 hover:text-[#0f2942]'
                 }`}
@@ -61,13 +66,19 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden"
           aria-label="Toggle Menu"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Navigasi mobile"
+          className="border-t border-slate-200 bg-white px-4 py-4 md:hidden"
+        >
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (
               <Link
@@ -87,7 +98,7 @@ export function Navbar() {
               Hubungi Kami
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   )

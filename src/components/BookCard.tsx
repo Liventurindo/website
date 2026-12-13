@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { BookItem } from '@/lib/data'
 
@@ -18,11 +19,13 @@ export function BookCard({ book }: { book: BookItem }) {
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-100">
         {book.coverUrl ? (
-          <img
+          <Image
             src={book.coverUrl}
-            alt={book.title}
+            alt={`Sampul buku ${book.title} oleh ${book.author}`}
+            width={360}
+            height={480}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
           />
         ) : (
           <div className="flex h-full items-center justify-center p-4 text-center text-sm text-slate-400">

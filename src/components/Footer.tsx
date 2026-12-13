@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { SERVICES, SITE_INFO } from '@/lib/data'
@@ -8,9 +9,11 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 sm:py-14 md:grid-cols-4 md:gap-10">
         <div className="col-span-2 space-y-4 md:col-span-1">
           <div className="flex items-center gap-2.5 text-white">
-            <img
+            <Image
               src="/images/logo.png"
               alt="Logo Liventur Indo"
+              width={40}
+              height={40}
               className="h-10 w-10 rounded-lg bg-white p-1 object-contain"
             />
             <span className="text-lg font-bold tracking-tight">{SITE_INFO.name}</span>
@@ -20,7 +23,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div>
+        <nav aria-label="Menu footer">
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Menu</h3>
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/" className="hover:text-amber-300 transition">Home</Link></li>
@@ -29,9 +32,9 @@ export function Footer() {
             <li><Link href="/blog" className="hover:text-amber-300 transition">Blog</Link></li>
             <li><Link href="/kontak" className="hover:text-amber-300 transition">Kontak</Link></li>
           </ul>
-        </div>
+        </nav>
 
-        <div>
+        <nav aria-label="Layanan footer">
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Layanan</h3>
           <ul className="space-y-2.5 text-sm">
             {SERVICES.map((svc) => (
@@ -42,28 +45,30 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div className="col-span-2 md:col-span-1">
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Kontak</h3>
-          <ul className="space-y-3 text-sm text-slate-400">
-            <li className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-              <span>{SITE_INFO.address}</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-amber-300" />
-              <a href={SITE_INFO.whatsappUrl} target="_blank" rel="noreferrer" className="hover:text-white">
-                {SITE_INFO.phone}
-              </a>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 shrink-0 text-amber-300" />
-              <a href={`mailto:${SITE_INFO.email}`} className="hover:text-white">
-                {SITE_INFO.email}
-              </a>
-            </li>
-          </ul>
+          <address className="not-italic">
+            <ul className="space-y-3 text-sm text-slate-400">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <span>{SITE_INFO.address}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <a href={SITE_INFO.whatsappUrl} target="_blank" rel="noreferrer" className="hover:text-white">
+                  {SITE_INFO.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <a href={`mailto:${SITE_INFO.email}`} className="hover:text-white">
+                  {SITE_INFO.email}
+                </a>
+              </li>
+            </ul>
+          </address>
         </div>
       </div>
 
