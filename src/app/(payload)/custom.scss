@@ -297,6 +297,49 @@ body {
   font-size: 13px;
 }
 
+.table table td a {
+  text-decoration: none !important;
+  color: #0f172a !important;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.table table td a:hover {
+  color: var(--atigrafity-teal) !important;
+}
+
+.list-header__actions .pill,
+.list-header .btn,
+.collection-list__header .pill {
+  background-color: var(--atigrafity-teal) !important;
+  color: #ffffff !important;
+  border-color: var(--atigrafity-teal) !important;
+  border-radius: 9999px !important;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  min-height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 3px rgba(0, 106, 103, 0.25) !important;
+  transition: background-color 0.15s, transform 0.15s !important;
+}
+
+.list-header__actions .pill:hover,
+.list-header .btn:hover,
+.collection-list__header .pill:hover {
+  background-color: var(--atigrafity-teal-hover) !important;
+}
+
+.list-header__title-and-actions {
+  align-items: center !important;
+  gap: 14px !important;
+}
+
 .document-fields__main,
 .account__form {
   background: #ffffff;
