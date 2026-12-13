@@ -116,7 +116,7 @@ export default function LayananJurnalPage() {
           <span className="inline-flex rounded-full border border-amber-300/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
             Layanan Jurnal Ilmiah
           </span>
-          <h1 className="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-serif text-2xl font-bold leading-[1.2] sm:text-3xl md:text-4xl">
             Terbitkan Artikel di Jurnal ISSN, SINTA, atau Scopus Tanpa Bingung Proses Submit
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">

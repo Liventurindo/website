@@ -172,7 +172,7 @@ export default async function HomePage() {
             <span className="inline-flex items-center rounded-full border border-amber-300/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
               Penerbit &amp; Percetakan Akademik · PT LIVEN TUR INDO
             </span>
-            <h1 className="mt-5 font-serif text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="mt-5 font-serif text-2xl font-bold leading-[1.18] tracking-tight sm:text-3xl md:text-4xl">
               Terbitkan Buku Ber-ISBN, Jurnal &amp; HKI dalam Satu Tempat
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">

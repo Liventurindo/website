@@ -125,7 +125,7 @@ export default function TentangKamiPage() {
           <span className="inline-flex rounded-full border border-amber-300/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
             Company Profile · PT LIVEN TUR INDO
           </span>
-          <h1 className="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-serif text-2xl font-bold leading-[1.2] sm:text-3xl md:text-4xl">
             Hidupkan Gagasan, Jelajahi Peluang, Berdayakan Indonesia
           </h1>
           <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-amber-200 sm:text-sm">
