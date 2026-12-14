@@ -194,11 +194,72 @@ function markdownToLexical(body) {
   }
 }
 
-async function main() {
-  if (!process.env.DATABASE_URI) {
-    throw new Error('DATABASE_URI tidak ditemukan')
+async function upsertViaSupabase(articles) {
+  const baseUrl = process.env.SUPABASE_URL
+  const secretKey = process.env.SUPABASE_SECRET_KEY
+  if (!baseUrl || !secretKey) {
+    throw new Error('SUPABASE_URL dan SUPABASE_SECRET_KEY diperlukan')
   }
 
+  const headers = {
+    apikey: secretKey,
+    Authorization: `Bearer ${secretKey}`,
+    'Content-Type': 'application/json',
+    Prefer: 'return=minimal',
+  }
+
+  let created = 0
+  let updated = 0
+
+  for (const item of articles) {
+    const checkRes = await fetch(
+      `${baseUrl}/rest/v1/posts?slug=eq.${encodeURIComponent(item.slug)}&select=id&limit=1`,
+      { headers },
+    )
+    if (!checkRes.ok) {
+      throw new Error(`Gagal cek slug ${item.slug}: ${checkRes.status} ${await checkRes.text()}`)
+    }
+    const existing = await checkRes.json()
+    const payload = {
+      title: item.title,
+      slug: item.slug,
+      category: item.category,
+      excerpt: item.excerpt,
+      content: item.content,
+      published_at: item.publishedAt,
+      updated_at: new Date().toISOString(),
+    }
+
+    if (existing.length > 0) {
+      const patchRes = await fetch(
+        `${baseUrl}/rest/v1/posts?id=eq.${existing[0].id}`,
+        { method: 'PATCH', headers, body: JSON.stringify(payload) },
+      )
+      if (!patchRes.ok) {
+        throw new Error(`Gagal update ${item.slug}: ${patchRes.status} ${await patchRes.text()}`)
+      }
+      updated++
+    } else {
+      const postRes = await fetch(`${baseUrl}/rest/v1/posts`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ ...payload, created_at: new Date().toISOString() }),
+      })
+      if (!postRes.ok) {
+        throw new Error(`Gagal insert ${item.slug}: ${postRes.status} ${await postRes.text()}`)
+      }
+      created++
+    }
+  }
+
+  const countRes = await fetch(`${baseUrl}/rest/v1/posts?select=id&limit=1`, {
+    headers: { ...headers, Prefer: 'count=exact' },
+  })
+  const range = countRes.headers.get('content-range') || ''
+  console.log(`Selesai (Supabase): ${created} dibuat, ${updated} diperbarui. Content-Range: ${range}`)
+}
+
+async function main() {
   const listOut = execFileSync('unzip', ['-Z1', ZIP_PATH], { encoding: 'utf8' })
   const mdFiles = listOut
     .split(/\r?\n/)
@@ -208,25 +269,40 @@ async function main() {
 
   console.log(`Ditemukan ${mdFiles.length} file markdown di dalam zip.`)
 
+  const articles = mdFiles.map((fileName, i) => {
+    const raw = execFileSync('unzip', ['-p', ZIP_PATH, fileName], { encoding: 'utf8' })
+    const { meta, body } = parseFrontmatter(raw)
+    if (!meta.slug || !meta.title) {
+      throw new Error(`Slug/title kosong pada ${fileName}`)
+    }
+    const minute = String(50 - i).padStart(2, '0')
+    return {
+      title: meta.title,
+      slug: meta.slug,
+      category: meta.category,
+      excerpt: meta.description,
+      content: markdownToLexical(body),
+      publishedAt: `2026-12-14T08:${minute}:00.000Z`,
+    }
+  })
+
+  if (process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY) {
+    await upsertViaSupabase(articles)
+    return
+  }
+
+  if (!process.env.DATABASE_URI) {
+    throw new Error('DATABASE_URI atau SUPABASE_URL/SUPABASE_SECRET_KEY tidak ditemukan')
+  }
+
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URI })
   let created = 0
   let updated = 0
 
   try {
-    for (let i = 0; i < mdFiles.length; i++) {
-      const fileName = mdFiles[i]
-      const raw = execFileSync('unzip', ['-p', ZIP_PATH, fileName], { encoding: 'utf8' })
-      const { meta, body } = parseFrontmatter(raw)
-      if (!meta.slug || !meta.title) {
-        throw new Error(`Slug/title kosong pada ${fileName}`)
-      }
-
-      const lexicalContent = markdownToLexical(body)
-      const minute = String(50 - i).padStart(2, '0')
-      const publishedAt = `2026-12-14T08:${minute}:00.000Z`
-
+    for (const item of articles) {
       const existing = await pool.query('SELECT id FROM posts WHERE slug = $1 LIMIT 1', [
-        meta.slug,
+        item.slug,
       ])
 
       if (existing.rows.length > 0) {
@@ -235,11 +311,11 @@ async function main() {
            SET title = $1, category = $2, excerpt = $3, content = $4::jsonb, published_at = $5, updated_at = NOW()
            WHERE id = $6`,
           [
-            meta.title,
-            meta.category,
-            meta.description,
-            JSON.stringify(lexicalContent),
-            publishedAt,
+            item.title,
+            item.category,
+            item.excerpt,
+            JSON.stringify(item.content),
+            item.publishedAt,
             existing.rows[0].id,
           ],
         )
@@ -249,12 +325,12 @@ async function main() {
           `INSERT INTO posts (title, slug, category, excerpt, content, published_at, updated_at, created_at)
            VALUES ($1, $2, $3, $4, $5::jsonb, $6, NOW(), NOW())`,
           [
-            meta.title,
-            meta.slug,
-            meta.category,
-            meta.description,
-            JSON.stringify(lexicalContent),
-            publishedAt,
+            item.title,
+            item.slug,
+            item.category,
+            item.excerpt,
+            JSON.stringify(item.content),
+            item.publishedAt,
           ],
         )
         created++
@@ -263,7 +339,7 @@ async function main() {
 
     const totalRes = await pool.query('SELECT count(*) FROM posts')
     console.log(
-      `Selesai: ${created} artikel dibuat, ${updated} artikel diperbarui. Total artikel di database: ${totalRes.rows[0].count}.`,
+      `Selesai (Postgres): ${created} dibuat, ${updated} diperbarui. Total artikel di database: ${totalRes.rows[0].count}.`,
     )
   } finally {
     await pool.end()
