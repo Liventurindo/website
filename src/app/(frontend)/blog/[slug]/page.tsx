@@ -2,7 +2,47 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Calendar } from 'lucide-react'
-import { getPostBySlug, SITE_INFO } from '@/lib/data'
+import { getPostBySlug, SITE_INFO, type PostInlineSegment } from '@/lib/data'
+
+function renderInlineSegments(segments?: PostInlineSegment[], fallbackText?: string) {
+  if (!segments || segments.length === 0) return fallbackText
+  return segments.map((seg, idx) => {
+    const content = seg.bold ? (
+      <strong key={idx} className="font-semibold text-slate-900">
+        {seg.text}
+      </strong>
+    ) : (
+      seg.text
+    )
+    if (!seg.href) {
+      return <span key={idx}>{content}</span>
+    }
+    const isInternal = seg.href.startsWith('/') || seg.href.startsWith('https://www.liventurindo.net')
+    const normalizedHref = seg.href.replace(/^https:\/\/www\.liventurindo\.net/, '') || '/'
+    if (isInternal) {
+      return (
+        <Link
+          key={idx}
+          href={normalizedHref}
+          className="font-semibold text-[#0f2942] underline decoration-amber-500 underline-offset-2 hover:text-amber-800"
+        >
+          {content}
+        </Link>
+      )
+    }
+    return (
+      <a
+        key={idx}
+        href={seg.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-[#0f2942] underline decoration-slate-400 underline-offset-2 hover:text-amber-800"
+      >
+        {content}
+      </a>
+    )
+  })
+}
 
 export const revalidate = 60
 
@@ -109,7 +149,9 @@ export default async function BlogDetailPage({ params }: Props) {
                 return (
                   <ul key={idx} className="list-disc space-y-2 pl-5 text-slate-700">
                     {block.items.map((item, i) => (
-                      <li key={i}>{item}</li>
+                      <li key={i}>
+                        {renderInlineSegments(block.itemSegments?.[i], item)}
+                      </li>
                     ))}
                   </ul>
                 )
@@ -130,7 +172,7 @@ export default async function BlogDetailPage({ params }: Props) {
                   </p>
                 )
               }
-              return <p key={idx}>{block.text}</p>
+              return <p key={idx}>{renderInlineSegments(block.segments, block.text)}</p>
             })
           : (post.bodyParagraphs && post.bodyParagraphs.length > 0
               ? post.bodyParagraphs

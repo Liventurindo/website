@@ -22,10 +22,18 @@ export interface BookItem {
   featured?: boolean
 }
 
+export interface PostInlineSegment {
+  text: string
+  bold?: boolean
+  href?: string
+}
+
 export interface PostBlock {
   type: 'h2' | 'h3' | 'p' | 'ul'
   text?: string
+  segments?: PostInlineSegment[]
   items?: string[]
+  itemSegments?: PostInlineSegment[][]
   link?: { label: string; href: string }
 }
 
@@ -215,6 +223,7 @@ interface LexicalNode {
   type?: string
   tag?: string
   text?: string
+  format?: number
   fields?: { url?: string }
   children?: LexicalNode[]
 }
@@ -224,6 +233,30 @@ function extractText(nodes?: LexicalNode[]): string {
   return nodes
     .map((n) => (typeof n.text === 'string' ? n.text : extractText(n.children)))
     .join('')
+}
+
+function extractSegments(nodes?: LexicalNode[], inheritedHref?: string): PostInlineSegment[] {
+  if (!Array.isArray(nodes)) return []
+  const segments: PostInlineSegment[] = []
+  for (const node of nodes) {
+    if (node.type === 'link' && node.fields?.url) {
+      segments.push(...extractSegments(node.children, node.fields.url))
+      continue
+    }
+    if (typeof node.text === 'string' && node.text.length > 0) {
+      const isBold = typeof node.format === 'number' && (node.format & 1) === 1
+      segments.push({
+        text: node.text,
+        ...(isBold ? { bold: true } : {}),
+        ...(inheritedHref ? { href: inheritedHref } : {}),
+      })
+      continue
+    }
+    if (Array.isArray(node.children)) {
+      segments.push(...extractSegments(node.children, inheritedHref))
+    }
+  }
+  return segments
 }
 
 function extractLexicalBlocks(content: unknown): PostBlock[] {
@@ -236,23 +269,32 @@ function extractLexicalBlocks(content: unknown): PostBlock[] {
       const text = extractText(node.children).trim()
       if (text) blocks.push({ type: node.tag, text })
     } else if (node.type === 'list' && Array.isArray(node.children)) {
-      const items = node.children.map((li) => extractText(li.children).trim()).filter(Boolean)
-      if (items.length > 0) blocks.push({ type: 'ul', items })
+      const items: string[] = []
+      const itemSegments: PostInlineSegment[][] = []
+      for (const li of node.children) {
+        const text = extractText(li.children).trim()
+        if (!text) continue
+        items.push(text)
+        itemSegments.push(extractSegments(li.children))
+      }
+      if (items.length > 0) blocks.push({ type: 'ul', items, itemSegments })
     } else if (node.type === 'paragraph') {
-      const linkNode = node.children?.find((c) => c.type === 'link' && c.fields?.url)
+      const segments = extractSegments(node.children)
       const text = extractText(node.children).trim()
       if (!text) continue
-      if (linkNode?.fields?.url) {
+      const linkNode = node.children?.find((c) => c.type === 'link' && c.fields?.url)
+      if (linkNode?.fields?.url && segments.length === 1) {
         blocks.push({
           type: 'p',
           text,
+          segments,
           link: {
             label: extractText(linkNode.children).trim() || linkNode.fields.url,
             href: linkNode.fields.url,
           },
         })
       } else {
-        blocks.push({ type: 'p', text })
+        blocks.push({ type: 'p', text, segments })
       }
     }
   }
@@ -265,7 +307,7 @@ export async function getPosts(): Promise<PostItem[]> {
       const payload = await getPayload({ config })
       const res = await payload.find({
         collection: 'posts',
-        limit: 100,
+        limit: 200,
         sort: '-publishedAt',
       })
       if (res.docs.length > 0) {
